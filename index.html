@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071522">
+  <title>Star Trippin' — Lordina Boateng</title>
+  <meta name="description" content="An immersive reading experience for Star Trippin' by Lordina Boateng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--night:#061522;--ink:#101820;--paper:#e8dfce;--muted:#a9b7bd;--serif:'Playfair Display',Georgia,serif;--mono:'DM Mono',monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--night)}body{margin:0;background:var(--night);color:#f4f0e8;font-family:var(--serif);overflow-x:hidden}
+    ::selection{background:#d5b98b;color:#101820}.eyebrow{font:11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#a9bdc5}
+    .opening{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:9vh 8vw;background:radial-gradient(ellipse at 50% 72%,#17445a 0%,#0b293d 34%,#061522 74%)}
+    .opening:before,.opening:after{content:"";position:absolute;inset:-25%;pointer-events:none;border:1px solid #b6d4dc18;border-radius:50%;transform:scaleY(.23);animation:ripple 11s ease-out infinite}
+    .opening:after{animation-delay:5.5s}
+    @keyframes ripple{0%{transform:scale(.35,.12);opacity:0}18%{opacity:.5}100%{transform:scale(1.45,.45);opacity:0}}
+    .stars{position:absolute;inset:0;opacity:.45;background-image:radial-gradient(1px 1px at 13% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 87% 63%,#fff 98%,transparent),radial-gradient(1px 1px at 31% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 58% 39%,#fff 98%,transparent),radial-gradient(1px 1px at 43% 12%,#fff 98%,transparent)}
+    .opening-inner{position:relative;z-index:1;width:min(760px,100%);text-align:center}
+    .book-title{font:500 clamp(48px,9vw,112px)/.95 var(--serif);letter-spacing:-.055em;margin:25px 0 18px}
+    .byline{font:12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#c0cbd0}
+    .poem{margin:10vh auto 0;max-width:520px;font:clamp(16px,2vw,21px)/1.9 var(--serif);color:#e9edf0}
+    .poem p{margin:0}.poem .credit{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a8bbc3;margin-top:24px}
+    .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#a8bbc3;display:flex;gap:12px;align-items:center}
+    .scroll-cue:after{content:"";width:34px;height:1px;background:#a8bbc3}
+    .chapter{min-height:115vh;display:grid;place-items:center;padding:18vh 9vw;background:#05090d;position:relative}
+    .chapter:nth-of-type(odd){background:#090f14}
+    .chapter-copy{max-width:780px;text-align:center;font:clamp(28px,5vw,58px)/1.32 var(--serif);letter-spacing:-.025em;color:#e9e5dc}
+    .chapter-copy p{margin:0 0 1.3em}.chapter-copy p:last-child{margin-bottom:0}
+    .chapter .eyebrow{margin-bottom:34px}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .memory{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16vh 9vw;background:#030609}
+    .memory p{max-width:760px;font:clamp(30px,5.2vw,64px)/1.3 var(--serif);text-align:center;color:#f1eee8;margin:0}
+    .tear-scene{min-height:180vh;position:relative;overflow:hidden;background:linear-gradient(180deg,#a6c9d5 0%,#5b9eb7 28%,#17617e 62%,#0b334b 100%);color:#112633}
+    .sea-sky{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+    .sea-light{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 20%,#fff8d8a8 0%,#d8eced44 25%,transparent 56%);opacity:.9}
+    .sea-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+    .sea-art.wave-left{width:55%;height:78%;top:10%;right:auto;left:0;object-fit:contain;object-position:left center;mix-blend-mode:multiply}
+    .sea-art.boat{width:min(44vw,540px);height:60%;object-fit:contain;left:50%;top:45%;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+    .sea-art.wave-bottom{top:auto;height:48%;object-fit:cover;object-position:center bottom;mix-blend-mode:multiply}
+    .sea-caption{position:relative;z-index:2;max-width:850px;padding:0 9vw;text-align:center;font:clamp(28px,5vw,58px)/1.25 var(--serif);color:#f8f4e8;text-shadow:0 2px 22px #082d3b70}
+    .paper-edge{position:absolute;z-index:4;top:0;bottom:0;width:52%;background:#e7decc;filter:drop-shadow(0 0 10px #08151b55);transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+    .paper-edge.left{left:0;clip-path:polygon(0 0,100% 0,96% 7%,100% 13%,95% 20%,99% 28%,94% 36%,100% 44%,95% 52%,99% 61%,94% 70%,100% 79%,95% 88%,99% 95%,94% 100%,0 100%)}
+    .paper-edge.right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,5% 95%,1% 88%,6% 79%,0 70%,5% 61%,1% 52%,6% 44%,0 36%,5% 28%,1% 20%,6% 13%,2% 7%)}
+    .paper-edge:before{content:"";position:absolute;inset:0;background-image:url('assets/paper.jpg');background-size:cover;background-position:center;opacity:.7;mix-blend-mode:multiply}
+    .paper-edge.left:after,.paper-edge.right:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 35px,#8296a055 36px,#8296a055 37px);opacity:.45}
+    .tear-scene.open .paper-edge.left{transform:translateX(-105%)}
+    .tear-scene.open .paper-edge.right{transform:translateX(105%)}
+    .tear-instruction{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#4c5555;background:#e9dfcbcc;padding:12px 16px;transition:opacity .5s}
+    .tear-scene.open .tear-instruction{opacity:0}
+    .closing{min-height:100vh;display:grid;place-items:center;text-align:center;padding:15vh 8vw;background:#05090d}
+    .closing h2{font:italic clamp(38px,7vw,82px)/1.15 var(--serif);font-weight:400;margin:24px 0}
+    footer{padding:28px;text-align:center;background:#05090d;color:#80939b;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+    @media(max-width:650px){.opening{padding:8vh 7vw}.poem{margin-top:7vh}.chapter,.memory{padding-left:7vw;padding-right:7vw}.sea-art.wave-left{width:85%;height:55%;top:18%}.sea-art.boat{width:75vw;height:45%}.sea-art.wave-bottom{height:35%}.tear-scene{min-height:150vh}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="opening" aria-label="Star Trippin' opening">
+      <div class="stars"></div>
+      <div class="opening-inner">
+        <div class="eyebrow">A story by Lordina Boateng</div>
+        <h1 class="book-title">Star Trippin’</h1>
+        <div class="byline">Lordina Boateng</div>
+        <div class="poem">
+          <!-- Replace the sample lines below with the complete poem and confirm the attribution before publishing. -->
+          <p>[Your opening poem goes here.]</p>
+          <p class="credit">Opening poem · [Author] · [Year]</p>
+        </div>
+      </div>
+      <div class="scroll-cue">Scroll to begin</div>
+    </section>
+
+    <section class="chapter">
+      <div class="chapter-copy reveal">
+        <div class="eyebrow">I. The beginning</div>
+        <p>[Your first line / opening memory goes here.]</p>
+      </div>
+    </section>
+    <section class="memory">
+      <p class="reveal">I remember the first time I met Abby.</p>
+    </section>
+    <section class="chapter">
+      <div class="chapter-copy reveal">
+        <div class="eyebrow">A memory</div>
+        <p>It was October.</p>
+      </div>
+    </section>
+
+    <section class="tear-scene" id="gulf">
+      <div class="sea-sky">
+        <div class="sea-light"></div>
+        <img class="sea-art" src="assets/lights.png" alt="" onerror="this.style.display='none'">
+        <img class="sea-art wave-left" src="assets/wave1.png" alt="" onerror="this.style.display='none'">
+        <img class="sea-art boat" src="assets/boat.png" alt="A small hand-drawn sailboat" onerror="this.style.display='none'">
+        <img class="sea-art wave-bottom" src="assets/wave2.png" alt="" onerror="this.style.display='none'">
+        <p class="sea-caption reveal">The Gulf of Mexico doesn't look like water; it looks like hammered silver under the afternoon sun.</p>
+      </div>
+      <div class="paper-edge left"></div>
+      <div class="paper-edge right"></div>
+      <div class="tear-instruction">Keep scrolling to tear the page</div>
+    </section>
+
+    <section class="closing">
+      <div class="reveal">
+        <div class="eyebrow">Star Trippin’</div>
+        <h2>Some journeys stay with us.</h2>
+        <div class="byline">Written by Lordina Boateng</div>
+      </div>
+    </section>
+  </main>
+  <footer>Star Trippin’ · Lordina Boateng</footer>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.22 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const tear = document.querySelector('.tear-scene');
+    let tearing = false;
+    const tearObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !tearing) {
+          tearing = true;
+          tear.classList.add('open');
+          tearObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.28 });
+    tearObserver.observe(tear);
+  </script>
+</body>
+</html>
