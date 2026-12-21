@@ -21,8 +21,10 @@
     .opening-inner{position:relative;z-index:1;width:min(760px,100%);text-align:center}
     .book-title{font:500 clamp(48px,9vw,112px)/.95 var(--serif);letter-spacing:-.055em;margin:25px 0 18px}
     .byline{font:12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#c0cbd0}
-    .poem{margin:10vh auto 0;max-width:520px;font:clamp(16px,2vw,21px)/1.9 var(--serif);color:#e9edf0}
-    .poem p{margin:0}.poem .credit{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#a8bbc3;margin-top:24px}
+    .opening-video-wrap{width:min(760px,100%);margin:7vh auto 0}
+    .opening-video{display:block;width:100%;max-height:62svh;object-fit:contain;background:#02070c;border:1px solid #d8e5e522;box-shadow:0 18px 70px #0008}
+    .video-note{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a8bbc3;margin-top:18px}
+    @media(max-width:650px){.opening-video-wrap{margin-top:6vh}.opening-video{max-height:55svh}}
     .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#a8bbc3;display:flex;gap:12px;align-items:center}
     .scroll-cue:after{content:"";width:34px;height:1px;background:#a8bbc3}
     .chapter{min-height:115vh;display:grid;place-items:center;padding:18vh 9vw;background:#05090d;position:relative}
@@ -66,10 +68,12 @@
         <div class="eyebrow">A story by Lordina Boateng</div>
         <h1 class="book-title">Star Trippin’</h1>
         <div class="byline">Lordina Boateng</div>
-        <div class="poem">
-          <!-- Replace the sample lines below with the complete poem and confirm the attribution before publishing. -->
-          <p>[Your opening poem goes here.]</p>
-          <p class="credit">Opening poem · [Author] · [Year]</p>
+        <div class="opening-video-wrap">
+          <video class="opening-video" autoplay muted playsinline controls preload="metadata" aria-label="Opening poem video">
+            <source src="opening-poem.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+          </video>
+          <p class="video-note">The opening poem</p>
         </div>
       </div>
       <div class="scroll-cue">Scroll to begin</div>
