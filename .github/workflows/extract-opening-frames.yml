@@ -1,0 +1,49 @@
+name: Build opening poem frames
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "opening-poem.mp4"
+      - ".github/workflows/extract-opening-frames.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the story
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Extract scroll frames
+        run: |
+          mkdir -p assets/opening-frames
+          rm -f assets/opening-frames/frame_*.webp
+          ffmpeg -hide_banner -loglevel error -i opening-poem.mp4 \
+            -vf "fps=15,scale=1280:-1:flags=lanczos" \
+            -c:v libwebp -quality 78 \
+            assets/opening-frames/frame_%03d.webp
+          echo "Created $(find assets/opening-frames -name 'frame_*.webp' | wc -l) frames."
+
+      - name: Commit frames to the main branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/opening-frames
+          if git diff --cached --quiet; then
+            echo "Frames are already up to date."
+          else
+            git commit -m "Generate scroll-controlled opening poem frames"
+            git push origin main
+          fi
