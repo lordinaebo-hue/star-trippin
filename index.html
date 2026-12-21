@@ -13,12 +13,12 @@
     :root{--night:#061522;--ink:#101820;--paper:#e8dfce;--muted:#a9b7bd;--serif:'Playfair Display',Georgia,serif;--mono:'DM Mono',monospace}
     *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--night)}body{margin:0;background:var(--night);color:#f4f0e8;font-family:var(--serif);overflow-x:hidden}
     ::selection{background:#d5b98b;color:#101820}.eyebrow{font:11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#a9bdc5}
-    .opening{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;padding:9vh 8vw;background:radial-gradient(ellipse at 50% 72%,#17445a 0%,#0b293d 34%,#061522 74%)}
+    .opening{height:260svh;min-height:220svh;position:relative;overflow:clip;padding:0;background:radial-gradient(ellipse at 50% 72%,#17445a 0%,#0b293d 34%,#061522 74%)}
     .opening:before,.opening:after{content:"";position:absolute;inset:-25%;pointer-events:none;border:1px solid #b6d4dc18;border-radius:50%;transform:scaleY(.23);animation:ripple 11s ease-out infinite}
     .opening:after{animation-delay:5.5s}
     @keyframes ripple{0%{transform:scale(.35,.12);opacity:0}18%{opacity:.5}100%{transform:scale(1.45,.45);opacity:0}}
     .stars{position:absolute;inset:0;opacity:.45;background-image:radial-gradient(1px 1px at 13% 22%,#fff 98%,transparent),radial-gradient(1px 1px at 76% 17%,#fff 98%,transparent),radial-gradient(1px 1px at 87% 63%,#fff 98%,transparent),radial-gradient(1px 1px at 31% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 58% 39%,#fff 98%,transparent),radial-gradient(1px 1px at 43% 12%,#fff 98%,transparent)}
-    .opening-inner{position:relative;z-index:1;width:min(760px,100%);text-align:center}
+    .opening-inner{position:sticky;top:0;height:100svh;width:100%;z-index:1;display:grid;place-items:center;text-align:center;overflow:hidden}\n    .opening-inner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06152288 0%,transparent 24%,transparent 70%,#06152299 100%);pointer-events:none}\n    .opening-heading{position:absolute;z-index:3;top:7vh;left:7vw;right:7vw;text-align:left}\n    .opening-heading .book-title{font-size:clamp(38px,6vw,76px);margin:12px 0 8px}\n    .opening-video-wrap{position:absolute;inset:0;width:100%;height:100%;margin:0}\n    .opening-sequence{display:block;width:100%;height:100%;object-fit:contain;background:#02070c}\n    .sequence-progress{position:absolute;z-index:4;bottom:7vh;left:7vw;right:7vw;height:2px;background:#ffffff40}\n    .sequence-progress span{display:block;width:0;height:100%;background:#e8dfce;transform-origin:left}
     .book-title{font:500 clamp(48px,9vw,112px)/.95 var(--serif);letter-spacing:-.055em;margin:25px 0 18px}
     .byline{font:12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#c0cbd0}
     .opening-video-wrap{width:min(760px,100%);margin:7vh auto 0}
@@ -56,7 +56,7 @@
     .closing{min-height:100vh;display:grid;place-items:center;text-align:center;padding:15vh 8vw;background:#05090d}
     .closing h2{font:italic clamp(38px,7vw,82px)/1.15 var(--serif);font-weight:400;margin:24px 0}
     footer{padding:28px;text-align:center;background:#05090d;color:#80939b;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
-    @media(max-width:650px){.opening{padding:8vh 7vw}.poem{margin-top:7vh}.chapter,.memory{padding-left:7vw;padding-right:7vw}.sea-art.wave-left{width:85%;height:55%;top:18%}.sea-art.boat{width:75vw;height:45%}.sea-art.wave-bottom{height:35%}.tear-scene{min-height:150vh}}
+    @media(max-width:650px){.opening-heading{top:5vh;left:6vw}.opening-heading .book-title{font-size:clamp(34px,10vw,58px)}.chapter,.memory{padding-left:7vw;padding-right:7vw}.sea-art.wave-left{width:85%;height:55%;top:18%}.sea-art.boat{width:75vw;height:45%}.sea-art.wave-bottom{height:35%}.tear-scene{min-height:150vh}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -65,18 +65,17 @@
     <section class="opening" aria-label="Star Trippin' opening">
       <div class="stars"></div>
       <div class="opening-inner">
-        <div class="eyebrow">A story by Lordina Boateng</div>
-        <h1 class="book-title">Star Trippin’</h1>
-        <div class="byline">Lordina Boateng</div>
-        <div class="opening-video-wrap">
-          <video class="opening-video" autoplay muted playsinline controls preload="metadata" aria-label="Opening poem video">
-            <source src="opening-poem.mp4" type="video/mp4">
-            Your browser does not support embedded video.
-          </video>
-          <p class="video-note">The opening poem</p>
+        <div class="opening-video-wrap" aria-label="Scroll-controlled opening poem sequence">
+          <img class="opening-sequence" id="opening-frame" src="assets/opening-frames/frame_001.webp" alt="Opening poem, frame one">
         </div>
+        <div class="opening-heading">
+          <div class="eyebrow">A story by Lordina Boateng</div>
+          <h1 class="book-title">Star Trippin’</h1>
+          <div class="byline">Scroll to move through the poem</div>
+        </div>
+        <div class="sequence-progress"><span id="sequence-progress-fill"></span></div>
       </div>
-      <div class="scroll-cue">Scroll to begin</div>
+      <div class="scroll-cue">Scroll slowly to begin</div>
     </section>
 
     <section class="chapter">
@@ -119,6 +118,34 @@
   </main>
   <footer>Star Trippin’ · Lordina Boateng</footer>
   <script>
+    // The opening artwork is a sequence of still frames. Scroll position chooses the frame.
+    const opening = document.querySelector('.opening');
+    const openingFrame = document.getElementById('opening-frame');
+    const progressFill = document.getElementById('sequence-progress-fill');
+    const FRAME_COUNT = 224;
+    const frameImages = [];
+    let currentFrame = 1;
+    for (let i = 1; i <= FRAME_COUNT; i++) {
+      const image = new Image();
+      image.src = 'assets/opening-frames/frame_' + String(i).padStart(3, '0') + '.webp';
+      frameImages.push(image);
+      if (i === 1) image.onload = () => { openingFrame.src = image.src; };
+    }
+    function updateOpeningSequence() {
+      const distance = opening.offsetHeight - window.innerHeight;
+      const progress = distance > 0 ? Math.min(1, Math.max(0, -opening.getBoundingClientRect().top / distance)) : 0;
+      const frameNumber = Math.min(FRAME_COUNT, Math.max(1, Math.round(progress * (FRAME_COUNT - 1)) + 1));
+      if (frameNumber !== currentFrame && frameImages[frameNumber - 1].complete) {
+        currentFrame = frameNumber;
+        openingFrame.src = frameImages[frameNumber - 1].src;
+        openingFrame.alt = 'Opening poem, frame ' + frameNumber + ' of ' + FRAME_COUNT;
+      }
+      progressFill.style.width = (progress * 100) + '%';
+    }
+    window.addEventListener('scroll', updateOpeningSequence, { passive: true });
+    window.addEventListener('resize', updateOpeningSequence);
+    updateOpeningSequence();
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
